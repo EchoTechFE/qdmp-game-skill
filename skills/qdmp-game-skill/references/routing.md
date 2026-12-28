@@ -5,7 +5,7 @@
 | 模板 ID | 使用依据 | 千岛入口 | 需要确认 |
 | --- | --- | --- | --- |
 | canvas2d | 接雨滴、避礁、棋盘、轻触益智 | 原生 Furina game | 单主包，按游戏窗口缩放，离屏失败回退到直接绘制 |
-| webgl | 透视、相机、着色器、飞行过门、叠塔 | Furina game WebGL | 只用 WebGL 1 特性。早期 Android 16 在 EMP 身份下原生入口的 WebGL 创建失败，EMG 必须实测。没有完整 3D 模型管线 |
+| webgl | 透视、相机、着色器、飞行过门、叠塔 | Furina game WebGL | 只用 WebGL 1 特性。Android 16 上 EMG 原版创建上下文失败。新版按实验方案处理，记录主画布或离屏 WebGL 以及实际可见结果。没有完整 3D 模型管线 |
 | pixi | 分层河岸、八方向动画、密集弹幕、图集、跑酷、萤火护送 | Furina game 2D Canvas | PixiJS 7.4.3 CanvasRenderer 需要离屏画布。未开放 Pixi WebGLRenderer |
 | cocos-node | 道岔切轨、节点树、节点事件 | Furina game 2D Canvas | [Cocos 兼容与回归](cocos-node.md)要求 Creator 3.8.8 cc.Node 管理层级和事件，游戏画布绘制。不能直接导入完整场景、预制体、物理或 Director |
 
