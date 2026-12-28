@@ -7,7 +7,7 @@
     {
       "name": "qdmp-game-skill",
       "source": "./",
-      "description": "千岛与微信小游戏开发引导，使用 qdmp game 创建、构建和校验双端工程。"
+      "description": "微信小游戏工程导入、千岛 EMG 构建、体验版分发与真机验收。"
     }
   ]
 }

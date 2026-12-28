@@ -23,3 +23,13 @@
 - 千岛编译目录为 frontend/dist/main。dist/qiandao.zip 不带身份。EMG 单主包以 main/ 为 ZIP 根下的目录，必含 main/app-config.json 和 main/logic.js。CLI 在打包快照中加入 main/qdmp.json，只写所选 appId、EMG 和正式包版本号。客户端解压到 AppID 目录。不要嵌套第二层 AppID。
 - EMG 版本包使用 `game/{appId}/{appId}_{code}.zip`，压缩后含身份不得超过 8 MiB（8,388,608 字节）。EMP 仍使用 mp/ 及平台的 6 MiB 限制。服务端签发的更低上限同样生效。仅在得到上传授权后使用 qdmp upload，上传、设置体验版、发布分别确认。
 - verify 检查输入、入口和产物摘要。deviceTest 为 pending 时必须独立扫码。先确认画面和交互，再记录平台、设备、客户端、SDK、游戏包摘要及结果。WebGL 额外检查真实上下文、首帧和恢复。不得回退到 EMP 页面冒充通过。
+
+## 新版本预检
+
+绑定已授权的 EMG AppID，在游戏工程根目录执行以下检查。只有预检返回 ready、工程与平台身份一致、入口及包体校验通过后，才按授权进行[上传或体验版设置](experience.md)。已有开发版本直接进入对应的切换流程。
+
+```sh
+qdmp deploy prepare --scope frontend --json
+qdmp build
+qdmp game verify
+```

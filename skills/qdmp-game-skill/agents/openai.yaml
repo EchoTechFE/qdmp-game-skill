@@ -1,4 +1,4 @@
 interface:
   display_name: "千岛小游戏开发"
-  short_description: "按玩法选择四套已实测方案，生成微信小游戏工程和千岛调试包"
+  short_description: "按玩法选型，导入微信小游戏，构建千岛 EMG 包并验收体验版"
   default_prompt: "使用 $qdmp-game-skill 做一个可以拖动灯笼护送萤火虫、躲开飞纸的横屏游戏。"

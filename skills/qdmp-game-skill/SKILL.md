@@ -1,11 +1,15 @@
 ---
 name: qdmp-game-skill
-description: 根据一句话创建或迭代原创千岛小游戏，同时交付微信小游戏工程和千岛包。适用于触屏玩法、Canvas 2D、小游戏 WebGL、PixiJS CanvasRenderer、Cocos 节点、游戏帧率及媒体加载优化和扫码联调。普通业务小程序交给 qdmp-skill。
+description: 根据一句话创建或迭代原创千岛小游戏，同时交付微信小游戏工程和千岛包。支持识别微信开发者工具中的已有小游戏，检查依赖和宿主兼容性并导出 EMG。适用于触屏玩法、Canvas 2D、小游戏 WebGL、PixiJS CanvasRenderer、Cocos 节点、游戏帧率及媒体加载优化、EMG 开发版上传、体验版二维码、真机验收与运行日志排查。普通业务小程序交给 qdmp-skill。
 ---
 
 # 千岛小游戏开发
 
 当前供内部联调。使用 qdmp-cli 的 game 子命令。qdmp-game-kit 负责选型、运行时、编译和验证。qdmp-game-template 提供玩法、关卡与素材。七类技术同版双端验收后再统一发布。
+
+涉及部署、已有版本切换、体验二维码或真机日志时，先读[体验版与真机验收](references/experience.md)。已有平台版本先用 `qdmp experience --current --json` 只读核对，跳过新建和重建流程。
+
+有用户代码时先查入口和项目类型。微信开发者工具工程先读[微信小游戏导入](references/wechat-import.md)，运行 `qdmp game inspect`，避免用 init 覆盖已有代码。
 
 ## 从需求到可玩工程
 
