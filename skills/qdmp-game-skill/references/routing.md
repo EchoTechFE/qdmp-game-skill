@@ -7,7 +7,7 @@
 | canvas2d | 接雨滴、避礁、棋盘、轻触益智 | 原生 Furina game | 单主包，按游戏窗口缩放，离屏失败回退到直接绘制 |
 | webgl | 透视、相机、着色器、飞行过门、叠塔 | 普通 EMP 页面 Canvas | 只用 WebGL 1 特性。原生游戏入口的 WebGL 创建在 Android 16 失败。没有完整 3D 模型管线 |
 | pixi | 分层河岸、八方向动画、密集弹幕、图集、跑酷、萤火护送 | 普通 EMP 页面 2D Canvas | PixiJS 7.4.3 CanvasRenderer 需要离屏画布。未开放 Pixi WebGLRenderer |
-| cocos-node | 道岔切轨、节点树、节点事件 | 普通 EMP 页面 2D Canvas | 真实 Creator 3.8.8 cc.Node 管理层级和事件，页面适配器绘制。不能直接导入完整场景、预制体、物理或 Director |
+| cocos-node | 道岔切轨、节点树、节点事件 | 普通 EMP 页面 2D Canvas | [Cocos 兼容与回归](cocos-node.md)要求 Creator 3.8.8 cc.Node 管理层级和事件，页面适配器绘制。不能直接导入完整场景、预制体、物理或 Director |
 
 三个页面方案通过选择器获取宿主画布，不加载 web-view、外部 H5 或远程脚本。微信均使用 game.js / game.json 和相同的玩法源码。千岛端创建页面 Canvas 的方式不能直接搬到微信小游戏。
 

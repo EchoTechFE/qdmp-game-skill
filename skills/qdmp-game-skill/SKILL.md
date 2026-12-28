@@ -11,7 +11,7 @@ description: 根据一句话创建或迭代原创千岛小游戏，同时交付�
 
 1. 新项目先读[选型边界](references/routing.md)，执行 `qdmp game doctor` 和 `qdmp game plan "<玩法>"`。本地开发可用 `node /绝对路径/qdmp-cli/index.js` 替代 qdmp。Kit 和模板仓库与 CLI 并列检出。其他位置可设置 QDMP_GAME_KIT 和 QDMP_GAME_TEMPLATES，分别指向可信的本地仓库。确认 Kit API 1 与模板一致。命令缺失时检查当前检出的 CLI，避免误用旧版。
 2. 已有项目先运行 `qdmp game inspect "<目录>"`，沿用模板锁、输入、资源和用户改动。不要在原目录重复 init 或跨模板迁移。旧实验工程缺少模板锁时保留原工程和原构建流程。
-3. 新建前核对选型理由、横竖屏、触摸、计时、目标、失败条件和否定要求。明确指定未开放的能力时说明差距，等待用户选择可行范围。执行 `qdmp game init "<全新目录>" "<玩法>"`。只有用户明确指定或已确认时才传 `--template <id>`。
+3. 新建或维护 `cocos-node` 时先读[Cocos 兼容与回归](references/cocos-node.md)，核对适配器版本和引擎摘要。新建前核对选型理由、横竖屏、触摸、计时、目标、失败条件和否定要求。明确指定未开放的能力时说明差距，等待用户选择可行范围。执行 `qdmp game init "<全新目录>" "<玩法>"`。只有用户明确指定或已确认时才传 `--template <id>`。
 4. 读[性能与资源管理](references/performance.md)。在 game.config.json 和 source/runtime 中实现需求。startingPoint 为 scaffold 表示尚无匹配玩法，必须完成规则、绘制、角色和交互。preset 只提供起点，逐条核对需求，补齐差异。禁止把默认演示冒充最终成果。
 5. 执行 `qdmp game build "<目录>"` 与 `qdmp game verify "<目录>"`。检查 reports/build.json，修改后重新构建。按[双端验收](references/acceptance.md)测试，交付游戏路径、操作、两端结果和未测项。
 
