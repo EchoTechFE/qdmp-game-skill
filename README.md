@@ -1,6 +1,6 @@
 # 千岛小游戏 Skill
 
-内部开发引导。入口为 [qdmp-game-skill](skills/qdmp-game-skill/SKILL.md)。只分发引导与参考文档，运行时、游戏源码和测试身份由独立工作区管理。
+内部开发引导。千岛使用 [EMG 游戏协议](skills/qdmp-game-skill/references/emg.md)，微信使用小游戏工程。入口为 [qdmp-game-skill](skills/qdmp-game-skill/SKILL.md)。只分发引导与参考文档，运行时、游戏源码和测试身份由独立工作区管理。
 
 将本仓库、qdmp-cli、qdmp-game-kit 和 qdmp-game-template 并列检出。使用包含 game 子命令的 CLI，运行环境为 Node.js 22.12 及以上。可把本仓库 skills/qdmp-game-skill 作为独立技能加载。执行库通过 API 1 选择模板和构建目标。其他目录布局可设置 QDMP_GAME_KIT 和 QDMP_GAME_TEMPLATES。
 

@@ -1,6 +1,6 @@
 # Cocos 节点小游戏的生成和复测
 
-适用于 `cocos-node`。使用 Creator 3.8.8 的 cc.Node、父子层级、坐标和事件。千岛走 EMP 页面内的 2D Canvas，微信走小游戏入口。需要 Director、完整场景、预制体或物理的需求按选型边界处理。
+适用于 `cocos-node`。使用 Creator 3.8.8 的 cc.Node、父子层级、坐标和事件。千岛走 EMG 入口的 2D Canvas，微信走小游戏入口。需要 Director、完整场景、预制体或物理的需求按选型边界处理。
 
 ## 生成之前
 
@@ -10,7 +10,7 @@
 
 ## 必须保留的行为
 
-- 由 Kit 在模块内部提供微信兼容对象。环境没有方向监听接口时也能注册 Creator 的 onDeviceOrientationChange 回调。实际尺寸和触控由页面或小游戏入口处理，不修改宿主全局 wx、qd 或 window。
+- 由 Kit 在模块内部提供微信兼容对象。环境没有方向监听接口时也能注册 Creator 的 onDeviceOrientationChange 回调。实际尺寸和触控由小游戏入口处理，不修改宿主全局 wx、qd 或 window。
 - 允许 getSystemInfoSync 缺失、抛错或只返回部分信息。按需读取设备、应用和窗口接口。保证 platform、system、language 为非空字符串，平台未知时保留未知值，不伪装为 Android。
 - 玩法修改放在 play.js、rules.js 和关卡数据中。保留核心工厂、cc.Node、关卡导出、离屏画布及 2D 上下文检查。卸载时解绑节点事件并释放资源。异常时保留阶段、错误文本和可用的行列号。
 - 遇到“引擎加载 · not a function”，先记录完整原文与堆栈，区分核心、节点、关卡和画布。历史样例在非 android 平台分支缺少方向回调时复现过同一提示。仅凭提示不能确定故障点。
