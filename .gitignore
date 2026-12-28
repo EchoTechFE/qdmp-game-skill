@@ -1,0 +1,19 @@
+# Only the standalone guidance and plugin metadata belong to this repository.
+/*
+!/.gitignore
+!/README.md
+!/.codex-plugin/
+!/.claude-plugin/
+!/.qoder-plugin/
+!/skills/
+/skills/*
+!/skills/qdmp-game-skill/
+/skills/qdmp-game-skill/*
+!/skills/qdmp-game-skill/SKILL.md
+!/skills/qdmp-game-skill/agents/
+!/skills/qdmp-game-skill/references/
+/skills/qdmp-game-skill/references/*
+!/skills/qdmp-game-skill/references/acceptance.md
+!/skills/qdmp-game-skill/references/performance.md
+!/skills/qdmp-game-skill/references/routing.md
+.DS_Store

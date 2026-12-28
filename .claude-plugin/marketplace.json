@@ -1,0 +1,13 @@
+{
+  "name": "qdmp-game-marketplace",
+  "owner": {
+    "name": "Qiandao"
+  },
+  "plugins": [
+    {
+      "name": "qdmp-game-skill",
+      "source": "./",
+      "description": "千岛与微信小游戏开发引导，使用 qdmp game 创建、构建和校验双端工程。"
+    }
+  ]
+}

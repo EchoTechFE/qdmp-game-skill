@@ -1,0 +1,18 @@
+---
+name: qdmp-game-skill
+description: 根据一句话创建或迭代原创千岛小游戏，同时交付微信小游戏工程和千岛包。适用于触屏玩法、Canvas 2D、页面 WebGL、PixiJS CanvasRenderer、Cocos 节点、游戏帧率及媒体加载优化和扫码联调。普通业务小程序交给 qdmp-skill。
+---
+
+# 千岛小游戏开发
+
+当前供内部联调。使用 qdmp-cli 的 game 子命令。qdmp-game-kit 负责选型、运行时、编译和验证。qdmp-game-template 提供玩法、关卡与素材。七类技术同版双端验收后再统一发布。
+
+## 从需求到可玩工程
+
+1. 新项目先读[选型边界](references/routing.md)，执行 `qdmp game doctor` 和 `qdmp game plan "<玩法>"`。本地开发可用 `node /绝对路径/qdmp-cli/index.js` 替代 qdmp。Kit 和模板仓库与 CLI 并列检出。其他位置可设置 QDMP_GAME_KIT 和 QDMP_GAME_TEMPLATES，分别指向可信的本地仓库。确认 Kit API 1 与模板一致。命令缺失时检查当前检出的 CLI，避免误用旧版。
+2. 已有项目先运行 `qdmp game inspect "<目录>"`，沿用模板锁、输入、资源和用户改动。不要在原目录重复 init 或跨模板迁移。旧实验工程缺少模板锁时保留原工程和原构建流程。
+3. 新建前核对选型理由、横竖屏、触摸、计时、目标、失败条件和否定要求。明确指定未开放的能力时说明差距，等待用户选择可行范围。执行 `qdmp game init "<全新目录>" "<玩法>"`。只有用户明确指定或已确认时才传 `--template <id>`。
+4. 读[性能与资源管理](references/performance.md)。在 game.config.json 和 source/runtime 中实现需求。startingPoint 为 scaffold 表示尚无匹配玩法，必须完成规则、绘制、角色和交互。preset 只提供起点，逐条核对需求，补齐差异。禁止把默认演示冒充最终成果。
+5. 执行 `qdmp game build "<目录>"` 与 `qdmp game verify "<目录>"`。检查 reports/build.json，修改后重新构建。按[双端验收](references/acceptance.md)测试，交付游戏路径、操作、两端结果和未测项。
+
+仅使用授权的千岛测试应用。需要千岛后端、OSS、登录或平台操作时沿用 qdmp-skill 的授权和业务接口核验流程。局域网调试与上传版本分开处理，未经授权不得上传版本、设置体验版或发布。

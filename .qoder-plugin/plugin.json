@@ -1,0 +1,8 @@
+{
+  "name": "qdmp-game-skill",
+  "version": "0.2.0-internal.1",
+  "description": "千岛与微信小游戏开发引导，使用 qdmp game 创建、构建和校验双端工程。",
+  "author": {
+    "name": "Qiandao"
+  }
+}
