@@ -2,6 +2,10 @@
 
 千岛的应用类型为 `loader: "EMG"`。Furina 的客户端分支读取 `app.runtimeType: "game"` 与 `app.entryPagePath: "game"`，执行 logic.js 注册的 game 模块。四种模板都使用 wx.createCanvas()。禁止仅改旧 EMP 的 loader。保留旧工程，在新目录生成 EMG 入口并重新验收。
 
+绑定或变更目标后重新执行 `qdmp game build` 和 `qdmp game verify`。上传时会核对构建报告中与环境、EMG 和 AppID 绑定的摘要。旧报告缺少身份记录时需重建。不得改写报告来切换目标。
+
+PixiJS 的微信和千岛包都要保留 PIXI-LICENSE.txt 和 PIXI-NOTICE.txt，Cocos 保留 LICENSE.md。优化体积时排除许可声明，导入已有项目另行核对第三方分发权。
+
 只在生成的工程根目录维护 qdmp-config.json。prod 读取 appId，dev 读取 devAppId。示例不含真实身份。
 
 ```json
