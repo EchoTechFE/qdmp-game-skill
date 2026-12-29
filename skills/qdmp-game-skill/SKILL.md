@@ -18,5 +18,5 @@ description: 按需求新建或迭代原创千岛 EMG 小游戏，评估技术�
 
 1. 轻量触控优先 Canvas 2D，精灵和节点层级优先 PixiJS。WebGL 投影玩法允许 2D 时，实现共享规则与独立兼容绘制，显示实际模式。Android 真机已验证前两种和 2D 兼容路径。原生 WebGL 仍需目标设备验证，暂不新建 Cocos。
 2. 读[性能与资源管理](references/performance.md)。新建工程在 `source/runtime/play.js` 实现首局、结束和重开，登记素材。导入工程保留原有入口和玩法。空架构通过编译后仍需完成用户需求。
-3. 按[EMG 配置与版本包](references/emg.md)执行 `qdmp game build "<目录>"` 和 `qdmp game verify "<目录>"`。检查报告，修改后重建。交付 `dist/qiandao.zip`、操作说明、[验收结果及未测项](references/acceptance.md)。保留源码和 `frontend/dist`。
+3. 按[EMG 配置与版本包](references/emg.md)执行 `qdmp game build "<目录>"` 和 `qdmp game verify "<目录>"`。显式构建会按签名清单自动更新兼容的 Kit。记录 `reports/build.json` 的 `kitVersion` 和产物摘要，按该版本校验、调试和上传。修改后重建并重新验收。按[最终 ZIP 和超限优化流程](references/performance.md#按最终-zip-判断是否可以部署)处理包体。达到 80% 且未达上限时在部署成功后提示优化。达到上限立即停止，清理后仍超限时创建子 Agent 分析架构，压缩与删除旧资源分别征求用户决定。交付 `dist/qiandao.zip`、操作说明、[验收结果及未测项](references/acceptance.md)。保留源码和 `frontend/dist`。
 4. 调试或部署前核对千岛 EMG 应用、环境和权限。新绑定或切换 AppID 后重建并校验。局域网调试、上传、设置体验版和发布分别按授权执行。后端、OSS、登录和平台操作沿用 qdmp-skill 的授权和业务接口核验流程。
