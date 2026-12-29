@@ -1,6 +1,6 @@
 # 千岛小游戏 Skill
 
-[qdmp-game-skill](skills/qdmp-game-skill/SKILL.md) 将需求落实为可玩的千岛 EMG 小游戏。适用于从零开发、迭代已有工程、从微信小游戏源码导入，以及真机调试和部署检查。普通页面小程序走 qdmp-skill 的 EMP 流程。
+[qdmp-game-skill](skills/qdmp-game-skill/SKILL.md) 独立处理千岛小游戏的新建、迭代、微信小游戏导入、真机调试和体验版管理。已有 EMG 工程保留游戏入口。普通 EMP 页面和微信页面小程序沿用各自的开发流程。
 
 ## 当前能力
 
@@ -15,7 +15,7 @@
 
 ## 快速开始
 
-内部预览阶段，安装本仓库的技能目录并使用带签名分发配置的 CLI。正式分发方案由 GitHub Releases 提供签名清单和空模板，npm 提供 Kit。CLI 按需获取并缓存，用户无需单独安装 Kit 和模板。
+内部预览阶段，安装本仓库的 `qdmp-game-skill` 和带签名分发配置的 `qdmp-cli`。可以直接指定 `$qdmp-game-skill` 查询已有 EMG 工程的体验码。正式分发方案由 GitHub Releases 提供签名清单和空模板，npm 提供 Kit。CLI 按需获取并缓存，用户无需单独安装 Kit 和模板。
 
 显式构建时自动选择兼容的新版 Kit。已有产物的校验、调试和上传沿用构建报告中的版本。模板更新仅用于后续新建，已有工程保留自己的源码和模板锁。具体规则见[迭代判断](skills/qdmp-game-skill/references/routing.md)。
 
@@ -33,9 +33,10 @@ qdmp game verify ./my-game
 ```mermaid
 flowchart TD
   A{识别工程与需求} -->|0 → 1 新建小游戏| N[doctor 检查组件<br/>plan 按完整需求选型]
+  A -->|查询已有小游戏体验码| V1[experience --current 只读查询]
   A -->|1 → 2 迭代| I[inspect 核对模板锁、引擎与已有改动]
   A -->|已有微信源码| W{确认工程类型}
-  W -->|页面小程序| P[交给 qdmp-skill 评估 EMP 适配]
+  W -->|页面小程序| P[保留页面工程，跳过小游戏导入]
   W -->|小游戏| X[inspect 扫描依赖与宿主 API]
   X --> Y{能否静态转换}
   Y -->|否| F[保留原工程，适配后重新扫描]

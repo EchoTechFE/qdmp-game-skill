@@ -1,6 +1,10 @@
 # 已有微信小游戏
 
-先判断目录。存在 template.lock.json 的工程按已有 Kit 工程维护。发现 project.config.json 的 compileType 为 game，或 game.json 与 game.js / game.ts 同目录时，优先扫描微信工程。普通微信页面小程序（如 `compileType: miniprogram`）交给 qdmp-skill 评估 EMP 适配。`qdmp import wechat` 是预留命令，不能将页面工程转换为小游戏。不要先初始化模板或覆盖用户文件。
+先核对工程根目录。已导出的千岛工程按原有 loader 和模板锁维护，不因目录内保留微信源码而重复导入。对独立微信工程，按以下顺序识别。
+
+1. 查看 `project.config.json`。已声明 `compileType` 时只接受 `game`。即使含有同名游戏文件，`miniprogram` 页面工程也保留原有流程。
+2. 按 `minigameRoot`、`miniprogramRoot`、项目根目录的优先顺序确定游戏目录。确认目录中同时有 `game.json` 和入口文件（`game.js` 或 `game.ts`）。未声明类型时也用这组文件识别。入口无法确认时先核对源码，不初始化模板、不覆盖用户文件。
+3. 确认是微信小游戏后，先只读扫描，再导出到新目录并校验。用户只要求评估时，完成扫描后停止。
 
 ```sh
 qdmp game inspect ./my-wechat

@@ -25,7 +25,7 @@ PixiJS 的 EMG 包要保留 PIXI-LICENSE.txt 和 PIXI-NOTICE.txt，历史 Cocos 
 - 真实密钥如 appSecret、后端 variables 只放本机主配置，供受信任的后端或构建工具读取。主配置不入 Git、不随包分发，严禁把长期密钥写入 gamePublic、源码、日志、前端配置或资源清单。客户端调用需签名的服务时由后端代签。模板默认仅生成前端。
 - `qdmp build` 按工程 loader 分流。无 AppID 也可运行 game build、game verify。调试或上传前须核对平台身份、工程类型和产物入口，匹配后使用对应环境的 AppID。
 - 千岛编译目录为 frontend/dist/main。dist/qiandao.zip 不带身份。EMG 单主包以 main/ 为 ZIP 根下的目录，必含 main/app-config.json 和 main/logic.js。CLI 在打包快照中加入 main/qdmp.json，只写所选 appId、EMG 和上传时的版本号。客户端解压到 AppID 目录。不要嵌套第二层 AppID。
-- EMG 版本包使用 `game/{appId}/{appId}_{code}.zip`，压缩后含身份须小于 8 MiB（8,388,608 字节）。EMP 使用 mp/，须小于 6 MiB（6,291,456 字节）。服务端签发的更低上限同样生效。仅在得到上传授权后使用 qdmp upload，上传、设置体验版、发布分别确认。
+- EMG 版本包使用 `game/{appId}/{appId}_{code}.zip`，压缩后含身份须小于 8 MiB（8,388,608 字节）。服务端签发的更低上限同样生效。仅在得到上传授权后使用 qdmp upload，上传、设置体验版、发布分别确认。
 - verify 检查输入、入口和产物摘要。deviceTest 为 pending 时需另外记录扫码结果，保留原始构建报告。先确认画面和交互，再记录平台、设备、客户端、SDK、游戏包摘要及结果。WebGL 额外检查真实上下文、首帧和恢复。不得回退到 EMP 页面冒充通过。
 
 ## 构建、调试与上传检查
