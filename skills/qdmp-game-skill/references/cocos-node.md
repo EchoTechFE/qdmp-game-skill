@@ -1,15 +1,6 @@
-# Cocos 节点小游戏的生成和复测
+# 历史 Cocos Node 工程
 
-适用于 `cocos-node`。使用 Creator 3.8.8 的 cc.Node、父子层级、坐标和事件。千岛走 EMG 入口的 2D Canvas，微信走小游戏入口。需要 Director、完整场景、预制体或物理的需求按选型边界处理。
-
-## 生成之前
-
-- Kit 不分发 Creator 导出核心。新建工程前先确认开发者有权使用该导出。将 `QDMP_COCOS_ENGINE` 指向本地 Creator 3.8.8 微信构建中的 `cocos-js/_virtual_cc-*.js` 具体文件或已验收的 `engine.js` 快照，使用绝对路径。只接受与适配器摘要匹配的版本。确认 `doctor` 返回 `cocos.available=true`。缺少时说明所需文件，其余三类架构可独立使用。不要把导出文件放入工具仓库。
-- 随游戏保留 LICENSE.md，发布前分别核对[引擎许可](https://github.com/cocos/cocos-engine/blob/v3.8.8/LICENSE.md)与[编辑器条款](https://github.com/cocos/cocos-engine/blob/v3.8.8/licenses/EDITOR_license_and_terms_en.txt)。
-
-- 执行 `qdmp game doctor`。确认 `cocos.compatibility` 等于模板仓库 catalog.json 中的 `templates["cocos-node"].compatibility`，本版为 `creator-3.8.8-node-v2`。检查 `cocos.engineSha256` 存在。缺少字段时先更新执行库与模板，检查环境变量是否指向旧检出。只看 Kit API 1 无法区分修复前后的版本。
-- 创建工程后执行 `qdmp game inspect <目录>`。核对新工程 template.lock.json 和构建后 reports/build.json 中的 compatibility、engineSha256 与 doctor 一致。构建和校验失败时保留原产物，查明原因再继续调试。
-- 已有工程保留自己的源码快照。只升级 Kit 不会更新该快照。先对比 source/runtime/engine.js 与 用已授权导出新建的临时工程快照，保留自定义修改。旧版无自定义改动时仅更新引擎文件并复核 play.js 的初始化检查。涉及定制适配器时在 Kit 内合并、回归并登记新摘要。不要用新工程覆盖原目录、手改锁或直接改 dist。
+暂不支持新建 Cocos 工程。不要要求普通用户安装 Creator 或提供引擎文件。仅当已有工程包含已验收的引擎快照且对应 Kit 可用时，保留原模板锁，检查现有工程。普通节点与层级需求优先使用 PixiJS。
 
 ## 必须保留的行为
 
@@ -21,4 +12,4 @@
 ## 测试和交付
 
 1. 用 game doctor 和 game inspect 核对兼容版本。
-2. 对实际工程执行 build、verify 和[双端验收](acceptance.md)，检查首帧、触控、节点事件、后台恢复和资源释放。
+2. 对实际工程执行 build、verify 和[EMG 验收](acceptance.md)，检查首帧、触控、节点事件、后台恢复和资源释放。

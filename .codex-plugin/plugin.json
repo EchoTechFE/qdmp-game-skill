@@ -1,14 +1,14 @@
 {
   "name": "qdmp-game-skill",
   "version": "0.4.0-internal.1",
-  "description": "微信小游戏工程导入、千岛 EMG 构建、体验版分发与真机验收。",
+  "description": "新建或迭代千岛小游戏，导入微信小游戏源码，构建 EMG 包并真机验收。",
   "author": {
     "name": "Qiandao"
   },
   "skills": "./skills",
   "interface": {
     "displayName": "千岛小游戏开发",
-    "shortDescription": "微信小游戏工程导入、千岛 EMG 构建、体验版分发与真机验收。",
+    "shortDescription": "新建或迭代千岛小游戏，导入微信小游戏源码，构建 EMG 包并真机验收。",
     "category": "Developer Tools"
   }
 }
