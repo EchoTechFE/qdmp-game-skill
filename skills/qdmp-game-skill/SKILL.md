@@ -7,6 +7,18 @@ description: 新建或迭代原创千岛小游戏，选择或更新 Canvas 2D、
 
 统一使用 qdmp-cli。Kit 负责选型、运行时、构建与校验，模板只提供空架构。开发者按需求实现玩法。只交付千岛 EMG。
 
+## 检查游戏 Skill 更新
+
+进入小游戏任务时，先在当前宿主执行一次下列命令。将占位符换成实际绝对路径和宿主名，保留本会话读取的版本。只读检查、用户要求不更新时改用 `diagnose`，明确离线或已在处理升级时跳过。
+
+```sh
+node "<Skill 目录>/scripts/ensure-current.mjs" ensure --host <host> --skill-dir "<Skill 目录>" --loaded-version 0.0.2
+```
+
+- 宿主取 `codex`、`claude-code`、`qoder` 或其他 IDE 的 `generic`。只维护当前加载的用户级游戏 Skill。保留工程源码、其他宿主、其他 Skill、CLI、Kit 和模板。
+- 只选官方 GitHub 已发布的最高稳定版。返回 `updated` 或 `reload_required` 时，说明磁盘版本，提醒重载插件或开启新会话。仅 `active: true` 表示当前会话已使用该版本。不要反复升级。
+- 遇到本地修改、固定版本或不支持的插件渠道时保留原安装。网络失败时说明检查未完成，继续使用当前可用版本。只读诊断不安装或切换版本。
+
 ## 先识别入口
 
 先看用户指定的目标和工程根目录。已有千岛工程核对 `qdmp-config.json` 和 `frontend/qdmp.json` 中声明的 loader。EMG 保留游戏入口，跳过 EMP 迁移。EMP 页面即使使用 Canvas、WebGL 或含有游戏素材，也不进入小游戏流程。身份冲突时先核对目录和应用，禁止修改 loader 来绕过检查。

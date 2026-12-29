@@ -28,6 +28,30 @@ qdmp game build ./my-game
 qdmp game verify ./my-game
 ```
 
+## 安装和更新游戏 Skill
+
+在 Codex 中执行以下命令安装官方市场插件。安装后重新加载插件或开启新会话。
+
+```sh
+codex plugin marketplace add https://github.com/EchoTechFE/qdmp-game-skill.git
+codex plugin add qdmp-game-skill@qdmp-game-marketplace
+```
+
+从 v0.0.2 起，进入小游戏任务时检查本仓库正式 Release。已使用 v0.0.1 的用户需要先升级一次。已添加官方市场的 Codex 用户执行以下命令，独立安装用户可用新版的更新脚本指定旧目录，或通过原安装工具升级。
+
+```sh
+codex plugin marketplace upgrade qdmp-game-marketplace
+codex plugin add qdmp-game-skill@qdmp-game-marketplace
+```
+
+更新只作用于当前宿主的用户级独立 Skill 或未固定版本的 Codex 官方市场插件。Claude Code 和 Qoder 的独立安装支持自动更新，插件安装由对应宿主管理。保留本地修改和项目级副本。检测失败可继续使用原版本。磁盘更新后重载会话生效。
+
+独立安装在 `~/.codex/skills/qdmp-game-skill` 时可只读查询。自定义 `CODEX_HOME` 时使用相应路径。
+
+```sh
+node "$HOME/.codex/skills/qdmp-game-skill/scripts/ensure-current.mjs" diagnose --host codex
+```
+
 ## 从需求到交付
 
 ```mermaid

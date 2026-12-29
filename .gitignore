@@ -22,3 +22,9 @@
 
 !/skills/qdmp-game-skill/references/wechat-import.md
 !/skills/qdmp-game-skill/references/experience.md
+
+# Release metadata and the standalone updater only.
+!/skills/qdmp-game-skill/references/skill-release.json
+!/skills/qdmp-game-skill/scripts/
+/skills/qdmp-game-skill/scripts/*
+!/skills/qdmp-game-skill/scripts/ensure-current.mjs
