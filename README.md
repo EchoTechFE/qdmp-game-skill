@@ -7,7 +7,7 @@
 | 组件 | 分工 |
 | --- | --- |
 | qdmp-game-skill | 识别工程、判断需求与技术约束、指导实现和验收 |
-| qdmp-cli | 提供命令、按需获取签名组件、检查应用身份和分发包 |
+| qdmp-cli | 提供命令、按需获取 Kit 和模板、检查应用身份和分发包 |
 | qdmp-game-kit | 选型、适配引擎、转换微信小游戏、构建并校验 EMG |
 | qdmp-game-template | 提供三个空架构及空白配置 |
 
@@ -15,7 +15,7 @@
 
 ## 快速开始
 
-内部预览阶段，安装本仓库的 `qdmp-game-skill` 和带签名分发配置的 `qdmp-cli`。可以直接指定 `$qdmp-game-skill` 查询已有 EMG 工程的体验码。正式分发方案由 GitHub Releases 提供签名清单和空模板，npm 提供 Kit。CLI 按需获取并缓存，用户无需单独安装 Kit 和模板。
+安装本仓库的 `qdmp-game-skill` 和支持 `qdmp game` 的 `qdmp-cli`。CLI 按需从 npm 下载 Kit，使用 Git 通过 HTTPS 浅克隆 GitHub 上的空模板，并缓存已校验的组件。新建工程需要 Git。无需单独安装 Kit 或模板。可以直接指定 `$qdmp-game-skill` 查询已有 EMG 工程的体验码。
 
 显式构建时自动选择兼容的新版 Kit。已有产物的校验、调试和上传沿用构建报告中的版本。模板更新仅用于后续新建，已有工程保留自己的源码和模板锁。具体规则见[迭代判断](skills/qdmp-game-skill/references/routing.md)。
 
