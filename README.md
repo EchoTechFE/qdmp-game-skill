@@ -30,7 +30,7 @@ qdmp game --help
 
 ### 独立安装
 
-从 GitHub Releases 下载 [qdmp-game-skill v0.0.4 独立版 ZIP](https://github.com/EchoTechFE/qdmp-game-skill/releases/download/v0.0.4/qdmp-game-skill-v0.0.4.zip)。
+从 GitHub Releases 下载 [qdmp-game-skill v0.0.5 独立版 ZIP](https://github.com/EchoTechFE/qdmp-game-skill/releases/download/v0.0.5/qdmp-game-skill-v0.0.5.zip)。
 
 解压后把整个 `qdmp-game-skill` 文件夹放入当前工具的技能目录。以 Codex 为例，默认目录为 `~/.codex/skills/`，设置了 `CODEX_HOME` 时使用 `$CODEX_HOME/skills/`。保留已有安装和本地修改。
 

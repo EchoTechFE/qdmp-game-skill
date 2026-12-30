@@ -1,6 +1,6 @@
-## v0.0.4 · 生成小游戏后默认启动千岛真机调试
+## v0.0.5 · 生成小游戏后默认启动千岛真机调试
 
 - 配合 qdmp-cli 0.1.57 及以上版本，完成可玩小游戏并通过构建校验后，默认启动局域网调试，展示 `/minigame` 二维码，保持服务供手机扫码。
 - 默认不生成 HTML，也不打开本地浏览器。用户仍可明确要求网页试玩、仅生成源码或只做构建校验。
 - 核对测试应用、权限、局域网和调试包。真机调试与平台体验版分开处理，不会自动上传或发布游戏。
-- 独立安装可下载 `qdmp-game-skill-v0.0.4.zip`。升级后重新加载插件或开启新会话。安装与旧版迁移方法见 [README](https://github.com/EchoTechFE/qdmp-game-skill/blob/v0.0.4/README.md#安装和更新游戏-skill)。
+- 独立安装可下载 `qdmp-game-skill-v0.0.5.zip`。升级后重新加载插件或开启新会话。安装与旧版迁移方法见 [README](https://github.com/EchoTechFE/qdmp-game-skill/blob/v0.0.5/README.md#安装和更新游戏-skill)。
