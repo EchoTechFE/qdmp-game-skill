@@ -6,7 +6,7 @@
 
 把下面这段话发给 AI 编程助手。有想法时可以直接补上，例如「竖屏单手玩，拖动飞船接星星，60 秒后结算」。
 
-> 请阅读 https://open.qiandao.com/docs/minigame/skill.md ，用 qdmp-cli 帮我从零开发一款千岛小游戏。已安装 qdmp-game-skill 时请优先使用。先和我确认玩法，没想好时请推荐 3 个方案。实现手机触控、结算和重玩，交付源码和校验通过的游戏包。等我确认小游戏 AppID 后再生成真机调试二维码，暂不上传、提审或发布。
+> 请阅读 https://open.qiandao.com/docs/minigame/skill.md ，帮我从零开发一款千岛小游戏。先和我确认玩法，没想好时请推荐 3 个方案。开发前必须安装并启用 qdmp-game-skill，缺少 qdmp-cli 或版本不满足要求时直接安装最新版，无需再问我。安装或加载失败时请排查并重试，未解决前暂停开发。实现手机触控、结算和重玩，交付源码和校验通过的游戏包。等我确认小游戏 AppID 后再生成真机调试二维码，暂不上传、提审或发布。
 
 1. **确定玩法**。和助手约定游戏目标、操作方式和结束条件。没有 AppID 也可以先开发和构建。
 2. **创建小游戏**。登录[千岛开放平台](https://open.qiandao.com/dashboard)，选择「小游戏 → 新建」，完成实名认证并提交基本资料。已有小游戏可以直接在「基本信息」查看 AppID。
@@ -16,13 +16,17 @@
 
 ## 安装
 
-首次使用请准备 Node.js（推荐 22.x 系列的 22.12 或更高版本）、npm 和 Git。按需安装 `qdmp-cli`（0.1.57 或以上），命令名是 `qdmp`。
+使用 AI 从零开发时，必须安装并启用 `qdmp-game-skill`。首次使用请准备 Node.js（推荐 22.x 系列的 22.12 或更高版本）、npm 和 Git。缺少 `qdmp-cli`、版本低于 0.1.57 或缺少小游戏命令时，助手默认直接安装最新版，无需另行询问。
 
 ```sh
 npm install -g qdmp-cli@latest --include=optional
+qdmp --version
+qdmp game --help
 ```
 
-如果打不开 Skill 下载页，可以让 AI 直接按[千岛开放平台开发指南](https://open.qiandao.com/docs/minigame/skill.md)使用 `qdmp-cli`。首次获取工具需要访问 npm，首次拉取空白模板需要能通过 Git 访问 GitHub。后续拉取失败时，CLI 会复用已校验的模板缓存。
+助手应检查当前会话是否已加载官方技能。缺少时，使用当前工具的技能安装器，从 [最新正式版](https://github.com/EchoTechFE/qdmp-game-skill/releases/latest) 对应标签下的 `skills/qdmp-game-skill` 目录安装。已安装但未启用时，先启用并重新加载。
+
+安装或加载失败时，按[千岛开放平台开发指南](https://open.qiandao.com/docs/minigame/skill.md)排查网络、路径、依赖和工具的加载状态，修复后重试。问题未解决前暂停开发，不得跳过 Skill。
 
 ### 独立安装
 
@@ -47,7 +51,7 @@ codex plugin list --marketplace qdmp-game-marketplace --json
 
 </details>
 
-## 手动开发与调试
+## 安装完成后开发与调试
 
 `qdmp-cli` 按需从 npm 获取构建工具 `qdmp-game-kit`，通过 Git 从 [qdmp-game-template](https://github.com/EchoTechFE/qdmp-game-template) 拉取空白模板。无需手动下载模板或安装 Kit。可选架构有 Canvas 2D、PixiJS 和 WebGL。
 
