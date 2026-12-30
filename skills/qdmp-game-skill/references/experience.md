@@ -29,7 +29,7 @@ qdmp upload --experience --env prod --json -d "$DESCRIPTION" --qr-output "$QR_PA
 ## 核对分发结果
 
 - QR_PATH 使用已存在目录下的新 PNG 绝对路径。按游戏和版本分开保存，避免重名。确认 JSON 中 type 为 result，appId、env、versionCode 与目标一致。执行切换时还要确认 experienceUpdated 为 true。新上传还需核对 uploaded。
-- 展示每款游戏的名称、版本、实际渲染器、experienceUrl 和 qrImagePath 对应的图片。可解码时核对二维码与返回链接一致。体验链接指向应用的当前体验版，参数为 type=ex，不固定历史版本。不要把二维码、真实身份、令牌或原始设备日志放入公开仓库。
+- 展示每款游戏的名称、版本、实际渲染器、experienceUrl 和 qrImagePath 对应的图片。可解码时核对二维码与返回链接一致。小游戏体验链接使用 `https://qiandao.com/minigame?appId=<AppID>&type=ex`，指向应用当前体验版，不固定历史版本。不要把二维码、真实身份、令牌或原始设备日志放入公开仓库。
 - 多包联调或分发异常时核对平台版本指针、下载地址和包内容。记录最终带身份 ZIP 的 SHA-256，检查 main/qdmp.json、app-config.json 和 logic.js。无身份构建包与分发包分别计算摘要。CDN 可下载不代表客户端成功渲染。
 - 已上传但切换失败时保留 versionCode，核实平台现状后只对该版本重试切换。设置结果不确定时先回查，避免重复写入。仅二维码保存失败时使用返回的体验链接本地补码。不要再次上传或重复切换。
 - 体验版操作不包含提审、自动发布、正式上线、Git 标签或软件 Release。各项按用户给出的授权范围执行。
