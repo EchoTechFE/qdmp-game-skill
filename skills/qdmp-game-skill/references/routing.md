@@ -18,7 +18,7 @@ Cocos、Unity、HEngine、WASM、WebGPU、强制 WebGL 2、分包、插件、Wor
 2. 规则、数值、素材或交互变化通常保持原栈。需要图集、节点层级、空间投影或新宿主能力时，用完整需求重跑 `qdmp game plan`，对照现有引擎、兼容分支和设备预算。plan 只给建议，不修改工程。升级 CLI 或 Kit 也不会迁移项目。
 3. 原栈可满足就增量开发，回归既有行为和新增需求。更换架构前列出受影响的渲染、输入、资源、存档和验收范围，说明工作量及限制。经确认后另建目标工程，保留旧工程并逐项复测。未开放能力应说明缺口。缺少锁的历史工程保留原构建流程。
 4. 显式执行 `qdmp game build` 或 EMG 的 `qdmp build` 会从 npm 查询兼容的新 Kit。1.x 及以上保持主版本，0.x 保持次版本，只接受未标记弃用、满足 API 1 和 schema 2 的正式更新。成功后以 `reports/build.json` 的 `kitVersion` 为准。保留项目内引擎、源码和创建时的模板锁。
-5. 已有工程的 inspect、verify、调试和上传按构建报告选 Kit。尚无报告时按 `template.lock.json` 的 `kitVersion` 选择。默认调试会用对应版本重建，复测原产物使用 `qdmp debug --no-build`。对应版本无法获取或完整性校验失败时停止，不删除锁或手改报告。需要更新时单独构建并重新验收，避免将不同构建的真机结论混用。
+5. 已有工程的 inspect、verify、调试和上传按构建报告选 Kit。尚无报告时按 `template.lock.json` 的 `kitVersion` 选择。直接运行 `qdmp debug` 会用对应版本重建。Skill 默认在构建校验后使用 `qdmp debug --no-build` 调试已校验的产物。对应版本无法获取或完整性校验失败时停止，不删除锁或手改报告。需要更新时单独构建并重新验收，避免将不同构建的真机结论混用。
 
 ## Android 画布兼容
 

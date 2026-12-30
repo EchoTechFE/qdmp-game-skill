@@ -16,10 +16,27 @@
 
 - 只验收千岛 EMG。核对 `frontend/dist/main` 与 `dist/qiandao.zip` 的内容一致，确认 `reports/build.json` 中的 `output.qiandao` 和 `output.zip` 通过校验。保留旧微信导出，不要求安装微信开发者工具。
 - 千岛平台体验版按[体验版与真机验收](experience.md)操作。记录应用、版本、分发包摘要和实际渲染器。
-- 千岛局域网调试用已授权的 EMG 测试工程，先执行 `qdmp game build` 和 `qdmp game verify`，再运行 `qdmp debug --no-build --host <本机局域网IPv4> --port 0 --json --qr-output <新PNG绝对路径>`。保留 CLI 进程，核对 ready、下载摘要、device-info 和 log。结束后关闭本次服务，避免到期后自动重启。
 - 分别报告编译、模拟、设备回连、测试者反馈和实测数据。回连只能证明调试通道可用。EMP 页面、不同平台、不同构建的结果分别记录。
 
 将设备结论与构建报告分开存放。保留 `deviceTest: pending` 的原始构建报告，在本地记录时间、调试包摘要、设备、客户端、SDK、实际渲染器及证据来源。排除本机回下载和心跳自检。未收到渲染器日志时，核对真机模式标识与该构建的实际分支。没有证据时填写未确认。
+
+## 默认真机调试
+
+新建、迭代和导入可玩游戏时默认走以下流程。只查询体验版、仅交付代码或用户限定验证范围时遵循该范围。局域网服务只用于向千岛 App 提供调试包和日志通道。即使调试受阻，也不自动生成 HTML、启动网页服务或打开浏览器。
+
+1. 先核对工程与目标。优先使用本项目已绑定或用户已确认的 EMG 测试应用。正式千岛 App 默认用 `prod` 和 `appId`，明确使用开发环境时用 `dev` 和 `devAppId`。按 [EMG 预检](emg.md)核实目标，勿混用环境。新工程配置为空且未确定目标时，在实现与本地校验期间询问测试 AppID，不猜测或借用其他应用。目标确认后只更新该项目配置，重新构建和校验。
+2. 核对 `qdmp --version`。使用支持 `/minigame` 的 CLI（至少 0.1.57），按原安装渠道更新。正式全局安装由 CLI 的业务命令检查 npm 最新版。缺少登录、权限或可达网络时，保留工程和本地校验结果，说明具体阻塞项，解决后继续。不要在未登录或授权不明时变更远端状态。
+3. 将 `ENV` 设为上面核对的环境，从工程根目录执行下列命令。已有本次构建和校验结果且输入与绑定未变时直接运行最后一条。选择手机可达的本机局域网 IPv4，优先同一 Wi-Fi，排除回环地址、容器和 VPN。使用已存在目录下全新的 PNG 绝对路径。命令放入可持续运行的会话，读到 `ready` 即继续检查，不要等进程退出。
+
+```sh
+qdmp game build .
+qdmp game verify .
+qdmp debug --no-build --env "$ENV" --host "$LAN_IP" --port 0 --json --qr-output "$QR_PATH"
+```
+
+4. 核对 `ready.appId` 和 `ready.env`，检查 `deepLink` 的来源为 `https://qiandao.com`、路径为 `/minigame`、`type=dev`。其中 `appId` 为目标应用，`ws` 与 `debug` 解码后分别等于 `bundleUrl` 和 `debugUrl`。即使 `--env prod`，调试码仍用 `type=dev`。入口不符时先核对 CLI 实际版本和 loader，不手改链接，不回退到 `/miniapp`。
+5. 确认 `qrImagePath` 文件可用，从 `bundleUrl` 回下载并核对 SHA-256 等于 `bundleSha256`。调试包有身份信息，不能直接拿无身份 ZIP 摘要比较。按 [EMG 包规范](emg.md)核对身份、运行入口和本次游戏代码。检查通过后立即展示二维码，提示在千岛 App 扫码，未收到回连时标注待扫码。
+6. 保持本次服务运行，核对 `device-connected`、`device-info`、`log` 和测试者反馈。用户确认结束、请求停止或需要重启本次调试时，只关闭本次启动的服务。更换构建时重新出码，保留其他服务，不做无人值守的自动重启。
 
 ## 通用检查
 

@@ -15,7 +15,7 @@
 
 ## 快速开始
 
-安装本仓库的 `qdmp-game-skill` 和支持 `qdmp game` 的 `qdmp-cli`。CLI 按需从 npm 下载 Kit，使用 Git 通过 HTTPS 浅克隆 GitHub 上的空模板，并缓存已校验的组件。新建工程需要 Git。无需单独安装 Kit 或模板。独立安装时可直接指定 `$qdmp-game-skill` 查询已有 EMG 工程的体验码。
+安装本仓库的 `qdmp-game-skill` 和 `qdmp-cli` 0.1.57 或以上版本。CLI 按需从 npm 下载 Kit，使用 Git 通过 HTTPS 浅克隆 GitHub 上的空模板，并缓存已校验的组件。新建工程需要 Git。无需单独安装 Kit 或模板。独立安装时可直接指定 `$qdmp-game-skill` 查询已有 EMG 工程的体验码。
 
 显式构建时自动选择兼容的新版 Kit。已有产物的校验、调试和上传沿用构建报告中的版本。模板更新仅用于后续新建，已有工程保留自己的源码和模板锁。具体规则见[迭代判断](skills/qdmp-game-skill/references/routing.md)。
 
@@ -28,6 +28,8 @@ qdmp game build ./my-game
 qdmp game verify ./my-game
 ```
 
+通过 Skill 生成可玩小游戏后，默认按[真机调试步骤](skills/qdmp-game-skill/references/acceptance.md#默认真机调试)在已确认的 EMG 测试应用上启动 `qdmp debug --no-build`，展示 `/minigame` 调试码。手机与电脑接入可互访的局域网后，用千岛 App 扫码。没有已确认的 AppID 时先确认目标，绑定后重建校验。默认不生成 HTML 或打开本地浏览器。单独调用 CLI 的构建或校验命令不会启动调试服务。
+
 ## 安装和更新游戏 Skill
 
 仓库名和技能名都是 `qdmp-game-skill`。从 v0.0.3 起，三个宿主的插件名统一为 `qdmp-game`，市场名仍为 `qdmp-game-marketplace`。在同一个宿主中只启用一种安装方式。
@@ -39,14 +41,14 @@ qdmp game verify ./my-game
 
 ### 独立安装
 
-下载 [v0.0.3 独立版 ZIP](https://github.com/EchoTechFE/qdmp-game-skill/releases/download/v0.0.3/qdmp-game-skill-v0.0.3.zip)，解压后将整个 `qdmp-game-skill` 目录放到 `${CODEX_HOME:-$HOME/.codex}/skills/`。不要覆盖已有目录。
+下载 [v0.0.4 独立版 ZIP](https://github.com/EchoTechFE/qdmp-game-skill/releases/download/v0.0.4/qdmp-game-skill-v0.0.4.zip)，解压后将整个 `qdmp-game-skill` 目录放到 `${CODEX_HOME:-$HOME/.codex}/skills/`。不要覆盖已有目录。
 
 也可使用 Git 和 Node.js 从正式标签安装。以下命令遇到已存在的目标目录或链接会停止。
 
 ```sh
-git clone --depth 1 --branch v0.0.3 https://github.com/EchoTechFE/qdmp-game-skill.git qdmp-game-release &&
+git clone --depth 1 --branch v0.0.4 https://github.com/EchoTechFE/qdmp-game-skill.git qdmp-game-release &&
 cd qdmp-game-release &&
-node scripts/check-release-version.mjs v0.0.3 &&
+node scripts/check-release-version.mjs v0.0.4 &&
 dest="${CODEX_HOME:-$HOME/.codex}/skills/qdmp-game-skill" &&
 mkdir -p "$(dirname "$dest")" &&
 mkdir "$dest" &&
@@ -113,13 +115,13 @@ flowchart TD
   E --> D
   G --> D
   D --> C[game build 和 game verify]
-  C --> L[交付本地 EMG 包和验收记录]
-  L -->|需要调试或部署| O[核对目标 EMG 身份和权限<br/>绑定后重新构建校验]
+  C --> L[保留本地 EMG 包和校验记录]
+  L -->|默认真机调试| O[核对目标 EMG 身份和权限<br/>绑定后重新构建校验]
   O --> S{入口、身份和单主包结构正确}
   S -->|否| T[停止分发，修正后重建]
   T --> C
-  S -->|授权局域网调试| J[debug 超限仅提示，继续出码]
-  J --> M[扫码并记录实际渲染器]
+  S -->|默认| J[debug --no-build 启动调试并展示小游戏二维码]
+  J --> M[保持服务运行，等待设备回连和扫码反馈]
   S -->|授权上传| U{最终版本 ZIP 小于有效上限}
   U -->|否| Z[停止上传，优化后重建]
   Z --> C
@@ -129,7 +131,7 @@ flowchart TD
 - [迭代选型](skills/qdmp-game-skill/references/routing.md)以现有技术栈能否实现新需求为依据。CLI 不自动迁移模板。
 - [微信小游戏导入](skills/qdmp-game-skill/references/wechat-import.md)保留原工程，后续在导出目录操作。只交付千岛 EMG。
 - [资源与性能](skills/qdmp-game-skill/references/performance.md)涵盖首局、离线资源、触控和包体。部署时区分[应用预检、构建校验与实际版本包](skills/qdmp-game-skill/references/emg.md)。
-- 只需核对已有版本或生成体验码时直接使用[体验版流程](skills/qdmp-game-skill/references/experience.md)。调试、上传、设置体验版和发布分别按授权执行。
+- 只需核对已有版本或生成体验码时直接使用[体验版流程](skills/qdmp-game-skill/references/experience.md)。上传、设置体验版和发布分别按授权执行。
 
 ## 分发边界
 
