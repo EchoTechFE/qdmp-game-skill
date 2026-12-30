@@ -35,6 +35,7 @@
 !/scripts/check-release-version.mjs
 !/.github/
 /.github/*
+!/.github/RELEASING.md
 !/.github/workflows/
 /.github/workflows/*
 !/.github/workflows/publish-qdmp-game-release.yml
