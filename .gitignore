@@ -28,3 +28,14 @@
 !/skills/qdmp-game-skill/scripts/
 /skills/qdmp-game-skill/scripts/*
 !/skills/qdmp-game-skill/scripts/ensure-current.mjs
+
+# Public release checks only. Keep local development scripts excluded.
+!/scripts/
+/scripts/*
+!/scripts/check-release-version.mjs
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/publish-qdmp-game-release.yml
+!/RELEASE_NOTES.md

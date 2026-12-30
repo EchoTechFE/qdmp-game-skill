@@ -1,6 +1,6 @@
 {
-  "name": "qdmp-game-skill",
-  "version": "0.0.2",
+  "name": "qdmp-game",
+  "version": "0.0.3",
   "description": "新建或迭代千岛小游戏，导入微信小游戏源码，构建 EMG 包并真机验收。",
   "author": {
     "name": "Qiandao"

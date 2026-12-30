@@ -15,7 +15,7 @@
 
 ## 快速开始
 
-安装本仓库的 `qdmp-game-skill` 和支持 `qdmp game` 的 `qdmp-cli`。CLI 按需从 npm 下载 Kit，使用 Git 通过 HTTPS 浅克隆 GitHub 上的空模板，并缓存已校验的组件。新建工程需要 Git。无需单独安装 Kit 或模板。可以直接指定 `$qdmp-game-skill` 查询已有 EMG 工程的体验码。
+安装本仓库的 `qdmp-game-skill` 和支持 `qdmp game` 的 `qdmp-cli`。CLI 按需从 npm 下载 Kit，使用 Git 通过 HTTPS 浅克隆 GitHub 上的空模板，并缓存已校验的组件。新建工程需要 Git。无需单独安装 Kit 或模板。独立安装时可直接指定 `$qdmp-game-skill` 查询已有 EMG 工程的体验码。
 
 显式构建时自动选择兼容的新版 Kit。已有产物的校验、调试和上传沿用构建报告中的版本。模板更新仅用于后续新建，已有工程保留自己的源码和模板锁。具体规则见[迭代判断](skills/qdmp-game-skill/references/routing.md)。
 
@@ -30,26 +30,61 @@ qdmp game verify ./my-game
 
 ## 安装和更新游戏 Skill
 
-在 Codex 中执行以下命令安装官方市场插件。安装后重新加载插件或开启新会话。
+仓库名和技能名都是 `qdmp-game-skill`。从 v0.0.3 起，三个宿主的插件名统一为 `qdmp-game`，市场名仍为 `qdmp-game-marketplace`。在同一个宿主中只启用一种安装方式。
+
+| Codex 安装方式 | 技能列表中的名称 | 适用情况 |
+| --- | --- | --- |
+| 独立安装 | `qdmp-game-skill` | 直接用短名调用 |
+| 市场插件 | `qdmp-game:qdmp-game-skill` | 通过 Codex 管理插件，前缀是插件名 |
+
+### 独立安装
+
+下载 [v0.0.3 独立版 ZIP](https://github.com/EchoTechFE/qdmp-game-skill/releases/download/v0.0.3/qdmp-game-skill-v0.0.3.zip)，解压后将整个 `qdmp-game-skill` 目录放到 `${CODEX_HOME:-$HOME/.codex}/skills/`。不要覆盖已有目录。
+
+也可使用 Git 和 Node.js 从正式标签安装。以下命令遇到已存在的目标目录或链接会停止。
+
+```sh
+git clone --depth 1 --branch v0.0.3 https://github.com/EchoTechFE/qdmp-game-skill.git qdmp-game-release &&
+cd qdmp-game-release &&
+node scripts/check-release-version.mjs v0.0.3 &&
+dest="${CODEX_HOME:-$HOME/.codex}/skills/qdmp-game-skill" &&
+mkdir -p "$(dirname "$dest")" &&
+mkdir "$dest" &&
+git archive HEAD:skills/qdmp-game-skill | tar -xf - -C "$dest"
+```
+
+### 市场安装
 
 ```sh
 codex plugin marketplace add https://github.com/EchoTechFE/qdmp-game-skill.git
-codex plugin add qdmp-game-skill@qdmp-game-marketplace
+codex plugin add qdmp-game@qdmp-game-marketplace
+codex plugin list --marketplace qdmp-game-marketplace --json
 ```
 
-从 v0.0.2 起，进入小游戏任务时检查本仓库正式 Release。已使用 v0.0.1 的用户需要先升级一次。已添加官方市场的 Codex 用户执行以下命令，独立安装用户可用新版的更新脚本指定旧目录，或通过原安装工具升级。
+确认新插件的 `installed` 和 `enabled` 都为 `true`。安装后新开会话，按上表核对技能名称。若列表未刷新，重启 Codex。
+
+### 从 v0.0.1 或 v0.0.2 迁移
+
+旧更新器会核对旧插件名，跨过这次改名需手动迁移一次。先备份本地改动，固定版本的用户可保留原安装。
+
+- **原 Codex 市场用户**可先安装独立版，再移除旧插件。若继续使用市场，先移除旧插件，再升级市场并安装新插件。移除会清理旧插件缓存。
+- **原独立安装用户**先把旧目录备份到宿主扫描目录以外，再按独立安装步骤安装。验证后自行保留或清理备份。
+- **Claude Code 和 Qoder 市场用户**通过宿主移除旧插件、刷新市场并安装 `qdmp-game@qdmp-game-marketplace`。
+
+继续使用 Codex 市场时执行以下命令。切换到独立版的用户只执行第一条。
 
 ```sh
+codex plugin remove qdmp-game-skill@qdmp-game-marketplace
 codex plugin marketplace upgrade qdmp-game-marketplace
-codex plugin add qdmp-game-skill@qdmp-game-marketplace
+codex plugin add qdmp-game@qdmp-game-marketplace
 ```
 
-更新只作用于当前宿主的用户级独立 Skill 或未固定版本的 Codex 官方市场插件。Claude Code 和 Qoder 的独立安装支持自动更新，插件安装由对应宿主管理。保留本地修改和项目级副本。检测失败可继续使用原版本。磁盘更新后重载会话生效。
+后续更新只作用于当前宿主的用户级独立 Skill 或未固定版本的 Codex 官方市场插件。Claude Code 和 Qoder 的独立安装支持自动更新，插件安装由对应宿主管理。保留本地修改和项目级副本。检测失败可继续使用原版本。磁盘更新后重载会话生效。
 
-独立安装在 `~/.codex/skills/qdmp-game-skill` 时可只读查询。自定义 `CODEX_HOME` 时使用相应路径。
+独立安装可只读查询版本。
 
 ```sh
-node "$HOME/.codex/skills/qdmp-game-skill/scripts/ensure-current.mjs" diagnose --host codex
+node "${CODEX_HOME:-$HOME/.codex}/skills/qdmp-game-skill/scripts/ensure-current.mjs" diagnose --host codex
 ```
 
 ## 从需求到交付
@@ -99,3 +134,5 @@ flowchart TD
 ## 分发边界
 
 技能与插件从受版本控制的文件打包。只分发通用指引和插件元数据。验收工程、业务规则、素材、应用身份、二维码、设备日志与构建产物均保留在独立工作区。
+
+发布前运行 `node scripts/check-release-version.mjs v0.0.3`，参数使用本次计划发布的标签。校验会核对三个宿主的插件名、市场入口、技能名、版本和受版本控制的文件摘要。同步更新 `RELEASE_NOTES.md`、安装链接和示例版本。将通过校验的提交合入默认分支并推送版本标签。GitHub Actions 复核标签和市场内容后，创建正式 Release 并附上仅包含技能目录的 ZIP。自动更新只识别已发布的稳定版本。

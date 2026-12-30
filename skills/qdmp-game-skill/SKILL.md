@@ -12,7 +12,7 @@ description: 新建或迭代原创千岛小游戏，选择或更新 Canvas 2D、
 进入小游戏任务时，先在当前宿主执行一次下列命令。将占位符换成实际绝对路径和宿主名，保留本会话读取的版本。只读检查、用户要求不更新时改用 `diagnose`，明确离线或已在处理升级时跳过。
 
 ```sh
-node "<Skill 目录>/scripts/ensure-current.mjs" ensure --host <host> --skill-dir "<Skill 目录>" --loaded-version 0.0.2
+node "<Skill 目录>/scripts/ensure-current.mjs" ensure --host <host> --skill-dir "<Skill 目录>" --loaded-version 0.0.3
 ```
 
 - 宿主取 `codex`、`claude-code`、`qoder` 或其他 IDE 的 `generic`。只维护当前加载的用户级游戏 Skill。保留工程源码、其他宿主、其他 Skill、CLI、Kit 和模板。

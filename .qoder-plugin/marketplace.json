@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "qdmp-game-skill",
+      "name": "qdmp-game",
       "source": "./",
       "description": "新建或迭代千岛小游戏，导入微信小游戏源码，构建 EMG 包并真机验收。"
     }

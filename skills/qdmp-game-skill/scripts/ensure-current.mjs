@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { parseArgs } from "node:util"
 
-const name = "qdmp-game-skill", market = "qdmp-game-marketplace"
+const name = "qdmp-game-skill", plugin = "qdmp-game", market = "qdmp-game-marketplace"
 const repo = "EchoTechFE/" + name, github = "https://github.com/" + repo
 const metadata = "references/skill-release.json"
 const stable = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
@@ -91,12 +91,19 @@ async function checkout(work, latest) {
   run("git", ["clone","--quiet","--depth","1","--branch",tag,"--",github + ".git",root], work)
   check(run("git", ["rev-parse","HEAD"], root) === sha, "发布标签与提交不一致")
   fs.rmSync(path.join(root, ".git"), {recursive:true})
+  verifyRelease(root, latest)
+  return root
+}
+
+export function verifyRelease(root, latest) {
   for (const host of ["codex","claude","qoder"]) {
     const manifest = json(path.join(root, "." + host + "-plugin", "plugin.json"))
-    check(manifest.name === name && manifest.version === latest, "发布插件版本不一致")
+    const catalog = json(path.join(root, "." + host + "-plugin", "marketplace.json"))
+    check(manifest.name === plugin && manifest.version === latest, host + " 插件名称或版本不一致")
+    check(catalog.name === market && catalog.plugins.length === 1 &&
+      catalog.plugins[0].name === plugin && catalog.plugins[0].source === "./", host + " 市场入口不一致")
   }
   check(version(path.join(root, "skills", name)) === latest, "发布内容校验失败")
-  return root
 }
 
 function channel(host, dir) {
@@ -108,7 +115,7 @@ function channel(host, dir) {
     const rel = path.relative(home, dir).split(path.sep).join("/")
     if (/^(?:\.[\w-]+|\.config\/[\w-]+)\/skills\/qdmp-game-skill$/.test(rel)) return "personal"
   }
-  const base = path.join(config, "plugins", "cache", market, name)
+  const base = path.join(config, "plugins", "cache", market, plugin)
   const folder = path.basename(path.resolve(dir, "../.."))
   if (stable.test(folder) && dir === path.join(base, folder, "skills", name)) return "plugin"
   return "unmanaged"
@@ -124,7 +131,7 @@ function codex(...args) {
 
 function codexInstall() {
   const data = JSON.parse(codex("list","--marketplace",market,"--json"))
-  const id = name + "@" + market
+  const id = plugin + "@" + market
   const rows = data.installed.filter(row => row.pluginId === id)
   const row = rows[0], source = row?.marketplaceSource
   const official = [repo, github, github + ".git", "git@github.com:" + repo + ".git"]
@@ -139,10 +146,10 @@ function updateCodex(dir, root, current, latest) {
   check(dir === path.join(cache, current, "skills", name) && codexInstall() === current, "当前插件与宿主记录不一致")
   const next = path.join(cache, latest, "skills", name)
   check(!exists(path.join(cache, latest)) || version(next) === latest, "目标缓存已有其他内容")
-  // Scope the local, verified release snapshot to this command. Keep the tracking source unchanged.
-  codex("marketplace","upgrade",market)
-  check(version(dir) === current && codexInstall() === current, "当前插件已变化，请重新检查")
-  codex("add",name + "@" + market,
+  // A marketplace upgrade can replace the plugin from main and remove the loaded directory.
+  // Install only the verified release snapshot, keeping the tracking source unchanged.
+  check(version(dir) === current, "当前插件已变化，请重新检查")
+  codex("add",plugin + "@" + market,
     "-c",'marketplaces.' + market + '.source_type="local"',
     "-c","marketplaces." + market + ".source=" + JSON.stringify(root))
   check(codexInstall() === latest && version(next) === latest, "请复核 Codex 插件版本并重载")
